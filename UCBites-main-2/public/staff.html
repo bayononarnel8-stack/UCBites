@@ -1,0 +1,64 @@
+<!doctype html>
+
+<!-- This is the staff page chat -->
+<html lang="en">
+<head>
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCBites staff</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="site-header"><div class="container header-inner">
+  <a href="/" class="brand">UCBites</a><span class="nav">Staff</span>
+  <button class="btn btn-outline" id="logout">Log out</button>
+</div></header>
+
+<main class="container staff">
+  <h2>Orders to serve</h2><div id="orders"></div>
+  <h2>Menu</h2><div id="items"></div>
+</main>
+
+<script src="account.js"></script>
+
+<script>
+
+const el = (id) => document.getElementById(id);
+let lastItems;
+async function refresh() {
+  try {
+    const orders = await api("/api/orders");
+    el("orders").innerHTML = orders.map((o) => `<div class="row"><span><b>${esc(o.code)}</b> ${esc(o.summary)}<br><small>${esc(o.payment)} ₱${o.total}. ${esc(o.note)}</small></span><button class="btn btn-warning" data-served="${o.id}">Served</button></div>`).join("") || '<div class="row">No waiting orders.</div>';
+    const items = await api("/api/menu");
+    const json = JSON.stringify(items);
+    // don't redraw while staff is typing a quantity
+    if (json !== lastItems && !el("items").contains(document.activeElement)) {
+      lastItems = json;
+      el("items").innerHTML = items.map((i) => `<div class="row" data-id="${i.id}"><span>${esc(i.name)} ${esc(i.size)}</span><label>Qty <input type="number" min="0" value="${i.stock}"></label><label><input type="checkbox" ${i.available ? "checked" : ""}> Available</label></div>`).join("");
+    }
+  } catch (e) {
+    if (e.message === "Staff login required") location.href = "/";
+  }
+}
+el("orders").onclick = async (e) => {
+  const id = e.target.dataset.served;
+  if (id) { await api(`/api/orders/${id}/served`, "POST"); refresh(); }
+};
+el("items").onchange = async (e) => {
+  const row = e.target.closest("[data-id]");
+  const [qty, on] = row.querySelectorAll("input");
+  try { await api(`/api/menu/${row.dataset.id}`, "PATCH", { stock: Number(qty.value), available: on.checked }); }
+  catch (err) { alert(err.message); }
+  e.target.blur();
+};
+el("logout").onclick = async () => { await api("/api/logout", "POST"); location.href = "/"; };
+refresh();
+setInterval(refresh, 3000);
+</script>
+
+</body>
+
+</html>

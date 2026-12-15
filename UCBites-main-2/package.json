@@ -1,0 +1,6 @@
+{
+  "name": "canteen-backend",
+  "version": "1.0.0",
+  "scripts": { "start": "node --env-file=.env server.js" },
+  "dependencies": { "express": "^5.3.0", "mariadb": "^3.4.0" }
+}

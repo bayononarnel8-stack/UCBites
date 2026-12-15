@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UCBites | Order ahead, pick up fast</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" id="site-brand" aria-label="UCBites home"
+          >UCBites</a
+        >
+
+        <ul class="nav">
+          <li><a href="/" class="nav-link muted">Home</a></li>
+          <li><a href="#about" class="nav-link muted">About</a></li>
+        </ul>
+
+        <form class="search" role="search">
+          <input
+            type="search"
+            placeholder="Search food..."
+            aria-label="Search food"
+          />
+        </form>
+
+        <div class="actions">
+          <button type="button" class="btn btn-outline">Log in</button>
+          <button type="button" class="btn btn-warning">Sign up</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Canteen logo / banner (later: one per canteen) -->
+      <section class="canteen" aria-label="Canteen">
+        <div class="canteen-logo">
+          <span class="canteen-emoji" id="canteen-emoji" aria-hidden="true"
+            >🍔</span
+          >
+          <img id="canteen-img" alt="" hidden />
+          <h1 id="canteen-name">Maestro Burger</h1>
+        </div>
+      </section>
+
+      <!-- Menu rows: each scrolls sideways, mouse wheel included -->
+      <section class="menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">Food</h2>
+        <ul
+          class="menu-track"
+          id="menu"
+          tabindex="0"
+          aria-label="Food items, scroll sideways"
+        ></ul>
+      </section>
+
+      <section class="menu" aria-labelledby="drinks-title">
+        <h2 id="drinks-title">Drinks</h2>
+        <ul
+          class="menu-track menu-track--drinks"
+          id="drinks"
+          tabindex="0"
+          aria-label="Drinks, scroll sideways"
+        ></ul>
+        <p class="menu-note">Prices as of November 16, 2026.</p>
+      </section>
+
+      <!-- Order summary -->
+      <section class="order" id="order" aria-labelledby="order-title">
+        <h2 id="order-title">Your order</h2>
+        <p class="order-empty" id="order-empty">
+          Nothing here yet. Tap Add on a menu item.
+        </p>
+        <ul class="order-list" id="order-list"></ul>
+
+        <div class="order-footer" id="order-footer" hidden>
+          <label for="order-note">Note for the canteen</label>
+          <textarea
+            id="order-note"
+            rows="2"
+            maxlength="120"
+            placeholder="e.g. My class ends at 1:40pm.."
+          ></textarea>
+          <div class="order-total">
+            <span>Total</span> <strong id="order-total">₱0</strong>
+          </div>
+          <button
+            type="button"
+            class="btn btn-warning btn-block"
+            id="place-order"
+          >
+            Place order
+          </button>
+        </div>
+
+        <p class="order-done" id="order-done" role="status" hidden></p>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+      <div class="container">
+        <p>
+          <strong>UCBites</strong> is the UCB canteen pre-order system. Order
+          before or during class, show your code, pick up your food. No cash, no
+          waiting.
+        </p>
+      </div>
+    </footer>
+
+    <script src="java.js" defer></script>
+  </body>
+</html>
